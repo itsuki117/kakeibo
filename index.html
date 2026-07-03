@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レシート家計簿</title>
+<meta name="theme-color" content="#2b6e4f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🧾 レシート家計簿</h1>
+  <nav id="tabs">
+    <button data-tab="input" class="active">記録</button>
+    <button data-tab="list">一覧</button>
+    <button data-tab="stats">集計</button>
+    <button data-tab="settings">設定</button>
+  </nav>
+</header>
+
+<div id="backup-warning" class="banner" hidden>
+  ⚠️ データはこの端末のブラウザ内にしか保存されていません。
+  「設定」からバックアップ先(フォルダまたはGitHub)を設定してください。
+</div>
+
+<main>
+
+<!-- ===== 記録 ===== -->
+<section id="tab-input" class="tab active">
+  <label class="camera-btn">
+    📷 レシートを撮影 / 写真を選択
+    <input type="file" id="receipt-file" accept="image/*" capture="environment" hidden>
+  </label>
+  <div id="ocr-status" class="ocr-status" hidden></div>
+  <img id="receipt-preview" alt="レシート画像" hidden>
+  <p class="hint">※ 読み取り結果は必ず確認・修正してから保存してください</p>
+
+  <form id="tx-form">
+    <input type="hidden" id="tx-id">
+    <label>日付
+      <input type="date" id="tx-date" required>
+    </label>
+    <label>店名
+      <input type="text" id="tx-store" placeholder="例: スーパー○○" autocomplete="off">
+    </label>
+    <label>金額(円)
+      <input type="number" id="tx-amount" required min="0" inputmode="numeric" placeholder="0">
+    </label>
+    <label>カテゴリ
+      <select id="tx-category"></select>
+    </label>
+    <label>メモ
+      <textarea id="tx-memo" rows="2" placeholder="品目など"></textarea>
+    </label>
+    <div class="form-actions">
+      <button type="submit" class="primary" id="save-btn">保存する</button>
+      <button type="button" id="cancel-edit" hidden>編集をやめる</button>
+    </div>
+  </form>
+</section>
+
+<!-- ===== 一覧 ===== -->
+<section id="tab-list" class="tab">
+  <div class="month-nav">
+    <button id="list-prev">◀</button>
+    <span id="list-month"></span>
+    <button id="list-next">▶</button>
+  </div>
+  <p class="month-total">合計: <strong id="list-total">0</strong> 円</p>
+  <div id="tx-list"></div>
+</section>
+
+<!-- ===== 集計 ===== -->
+<section id="tab-stats" class="tab">
+  <div class="month-nav">
+    <button id="stats-prev">◀</button>
+    <span id="stats-month"></span>
+    <button id="stats-next">▶</button>
+  </div>
+  <h2>カテゴリ別</h2>
+  <div id="stats-categories"></div>
+  <h2>月別推移(直近12ヶ月)</h2>
+  <div id="stats-trend"></div>
+</section>
+
+<!-- ===== 設定 ===== -->
+<section id="tab-settings" class="tab">
+
+  <h2>① フォルダへ自動バックアップ(PC推奨)</h2>
+  <p class="hint">保存のたびに、選んだフォルダへ JSON/CSV を自動で書き出します。</p>
+  <button id="choose-backup-dir">バックアップ先フォルダを選ぶ</button>
+  <button id="backup-now">今すぐバックアップ</button>
+  <p id="backup-status" class="status"></p>
+
+  <h2>② GitHub同期(スマホ⇔PC共有・履歴保存)</h2>
+  <p class="hint">プライベートリポジトリにデータを保存します。全変更履歴が残るため、過去のどの時点にも戻せます。</p>
+  <label>リポジトリ (owner/name)
+    <input type="text" id="gh-repo" placeholder="例: itsuki/kakeibo-data" autocomplete="off">
+  </label>
+  <label>ブランチ
+    <input type="text" id="gh-branch" value="main" autocomplete="off">
+  </label>
+  <label>アクセストークン (Fine-grained PAT / Contents: Read and write)
+    <input type="password" id="gh-token" autocomplete="off">
+  </label>
+  <label class="checkbox">
+    <input type="checkbox" id="gh-auto"> 保存のたびに自動で同期する
+  </label>
+  <div class="form-actions">
+    <button id="gh-save">設定を保存</button>
+    <button id="gh-sync" class="primary">今すぐ同期(取得→統合→送信)</button>
+  </div>
+  <p id="gh-status" class="status"></p>
+
+  <h2>③ 手動エクスポート / インポート</h2>
+  <div class="form-actions">
+    <button id="export-json">JSONを書き出す</button>
+    <button id="export-csv">CSVを書き出す</button>
+    <label class="file-btn">JSONを読み込む(統合)
+      <input type="file" id="import-json" accept=".json,application/json" hidden>
+    </label>
+  </div>
+
+  <h2>データ状況</h2>
+  <p id="data-info" class="status"></p>
+
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="db.js"></script>
+<script src="parser.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

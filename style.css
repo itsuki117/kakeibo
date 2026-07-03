@@ -1,0 +1,186 @@
+:root {
+  --green: #2b6e4f;
+  --green-dark: #1f513a;
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --text: #2a2a2a;
+  --muted: #777;
+  --line: #e2e0d8;
+  --danger: #b3452e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--green);
+  color: #fff;
+  padding: 0.6rem 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header h1 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+
+#tabs { display: flex; gap: 0.25rem; }
+
+#tabs button {
+  flex: 1;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 0.55rem 0;
+  font-size: 0.95rem;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+}
+
+#tabs button.active { background: var(--bg); color: var(--green-dark); font-weight: 700; }
+
+.banner {
+  background: #fff3cd;
+  border-bottom: 1px solid #e6d9a8;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 1rem; }
+
+.tab { display: none; }
+.tab.active { display: block; }
+
+h2 { font-size: 1rem; margin: 1.4rem 0 0.5rem; color: var(--green-dark); }
+
+.hint { font-size: 0.8rem; color: var(--muted); }
+.status { font-size: 0.85rem; color: var(--muted); white-space: pre-line; }
+
+/* ---- 記録 ---- */
+.camera-btn {
+  display: block;
+  text-align: center;
+  background: var(--green);
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+}
+
+.camera-btn:active { background: var(--green-dark); }
+
+.ocr-status {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+#receipt-preview {
+  max-width: 100%;
+  max-height: 260px;
+  display: block;
+  margin: 0 auto 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+form label, section label {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 0.9rem;
+}
+
+input[type=text], input[type=date], input[type=number],
+input[type=password], select, textarea {
+  width: 100%;
+  padding: 0.55rem;
+  margin-top: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--card);
+}
+
+label.checkbox { display: flex; align-items: center; gap: 0.4rem; }
+label.checkbox input { width: auto; }
+
+.form-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.75rem 0; }
+
+button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  font-weight: 700;
+}
+
+.file-btn {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+/* ---- 一覧 ---- */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.month-nav span { font-weight: 700; font-size: 1.05rem; min-width: 8em; text-align: center; }
+
+.month-total { text-align: center; margin: 0.25rem 0 0.75rem; }
+.month-total strong { font-size: 1.3rem; color: var(--green-dark); }
+
+.tx-row {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tx-row .tx-main { flex: 1; min-width: 0; }
+.tx-row .tx-store { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-row .tx-sub { font-size: 0.78rem; color: var(--muted); }
+.tx-row .tx-amount { font-weight: 700; white-space: nowrap; }
+.tx-row button { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+.tx-row button.del { color: var(--danger); }
+
+.empty { text-align: center; color: var(--muted); padding: 2rem 0; }
+
+/* ---- 集計 ---- */
+.bar-row { margin-bottom: 0.45rem; font-size: 0.85rem; }
+.bar-row .bar-label { display: flex; justify-content: space-between; margin-bottom: 2px; }
+.bar-row .bar-track { background: #e8e6de; border-radius: 6px; height: 14px; overflow: hidden; }
+.bar-row .bar-fill { background: var(--green); height: 100%; border-radius: 6px; min-width: 2px; }
+.bar-row.trend .bar-fill { background: #6a9c86; }
